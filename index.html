@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Apurwa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+#loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 5px;
+    background-color: pink;
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(2) { animation-delay: .2s; }
+.dot:nth-child(3) { animation-delay: .4s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+#messageBox {
+    display: none;
+    padding: 40px;
+    font-size: 28px;
+    transition: background 2s ease;
+    height: 100vh;
+    background: linear-gradient(to bottom right, #ffb6c1, #ffc0cb);
+    color: #5a0033;
+}
+
+.fadeText {
+    opacity: 0;
+    transition: opacity 0.8s ease-in;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    margin: 15px;
+    cursor: pointer;
+    background-color: white;
+    color: #ff1493;
+    font-weight: bold;
+}
+
+#celebration {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: pink;
+    overflow: hidden;
+}
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b7d7f6c1b.mp3?filename=romantic-piano-110624.mp3" autoplay loop></audio>
+
+<div id="loader">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+</div>
+
+<div id="messageBox">
+    <div id="text" class="fadeText"></div>
+</div>
+
+<div id="celebration"></div>
+
+<script>
+const messages = [
+"Hey baby…",
+"I know we fight a lot.",
+"I know we have our ups and downs.",
+"But I want you to know, you are the woman without whom I cannot imagine my life.",
+"I am truly sorry for this distance between us.",
+"I know you are trying very hard.",
+"And I am trying to understand your frustration.",
+"I am sorry for the times I made you cry.",
+"But I really, really love you.",
+"I just want you, and no one else, baby.",
+"I am trying my best… please believe me and have faith in me.",
+"Because I truly, deeply love you.",
+"So today, I want to ask you something…"
+];
+
+let index = 0;
+const textDiv = document.getElementById("text");
+
+setTimeout(() => {
+    document.body.style.background = "black";
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("messageBox").style.display = "block";
+    showMessage();
+}, 11000);
+
+function showMessage() {
+    if(index < messages.length) {
+        textDiv.style.opacity = 0;
+        setTimeout(() => {
+            textDiv.innerHTML = messages[index];
+            textDiv.style.opacity = 1;
+            index++;
+            setTimeout(showMessage, 3000);
+        }, 800);
+    } else {
+        showQuestion();
+    }
+}
+
+function showQuestion() {
+    textDiv.innerHTML = `
+    <h2>Apurwa, will you be my Valentine forever? ❤️</h2>
+    <button onclick="wrongAnswer()">Yes</button>
+    <button id="correctBtn" onclick="celebrate()">Hell Yeah</button>
+    `;
+}
+
+function wrongAnswer() {
+    alert("❌ Error: You must choose the correct answer 😌");
+    document.querySelector("button").style.display = "none";
+}
+
+function celebrate() {
+    document.getElementById("messageBox").style.display = "none";
+    const celeb = document.getElementById("celebration");
+    celeb.style.display = "block";
+    for(let i=0;i<60;i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (Math.random()*30+20)+"px";
+        heart.style.animationDuration = (Math.random()*3+2)+"s";
+        celeb.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
